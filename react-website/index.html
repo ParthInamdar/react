@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoundWave - Music Streaming Platform</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root{--primary:#1DB954;--dark:#0f0f0f;--card-bg:#282828;--text-primary:#fff;--text-secondary:#b3b3b3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f0f;color:#fff;scroll-behavior:smooth}
+.navbar{background:#111!important;border-bottom:1px solid #282828}
+.nav-link{color:#b3b3b3!important;transition:.3s}
+.nav-link:hover,.nav-link.active{color:var(--primary)!important}
+.hero{height:100vh;background:linear-gradient(135deg,#1DB954 0%,#0f0f0f 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-10%;width:600px;height:600px;background:rgba(29,185,84,.1);border-radius:50%;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.hero-content{z-index:1;color:#fff;text-align:center;max-width:600px}
+.hero h1{font-size:4rem;font-weight:900;margin-bottom:1rem}
+.btn-play{background:var(--primary);color:#000;font-weight:700;border:none;padding:12px 40px;border-radius:50px;transition:.3s}
+.btn-play:hover{background:#1ed760;transform:scale(1.05)}
+.playlist-card,.artist-card,.album-card{background:var(--card-bg);border:none;border-radius:8px;padding:15px;cursor:pointer;transition:.3s;overflow:hidden}
+.playlist-card:hover,.artist-card:hover,.album-card:hover{background:#333;transform:translateY(-8px)}
+.playlist-card img,.artist-card img,.album-card img{width:100%;border-radius:8px;object-fit:cover}
+.play-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:.3s;border-radius:8px}
+.playlist-card:hover .play-overlay,.artist-card:hover .play-overlay{opacity:1}
+.play-btn{width:60px;height:60px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#000;font-size:24px}
+.section-title{font-size:2rem;font-weight:900;margin:2rem 0 1rem}
+.section-subtitle{color:#b3b3b3;margin-bottom:2rem}
+.feature-box{background:var(--card-bg);padding:2rem;border-radius:12px;border-left:4px solid var(--primary)}
+.feature-icon{font-size:2.5rem;color:var(--primary);margin-bottom:1rem}
+.footer-section{background:#111;border-top:1px solid #282828}
+.carousel img{height:400px;object-fit:cover}
+.song-item{display:flex;align-items:center;padding:12px;background:var(--card-bg);border-radius:8px;margin-bottom:10px;transition:.3s}
+.song-item:hover{background:#333;padding-left:20px}
+.song-item img{width:60px;height:60px;border-radius:4px;margin-right:15px}
+.badge-premium{background:var(--primary);color:#000;font-weight:700}
+.bg-darker{background:#111}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="bg-dark text-white text-center py-3 border-bottom border-secondary">
+  <h1 class="fw-bold"><i class="bi bi-music-note-beamed" style="color:#1DB954"></i> SoundWave</h1>
+  <p class="text-secondary mb-0">Your Music, Your Way</p>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand fw-bold" href="#"><span style="color:#1DB954">♫</span> SoundWave</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#musicNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="musicNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#featured">Featured</a></li>
+<li class="nav-item"><a class="nav-link" href="#playlists">Playlists</a></li>
+<li class="nav-item"><a class="nav-link" href="#artists">Artists</a></li>
+<li class="nav-item"><a class="nav-link" href="#podcasts">Podcasts</a></li>
+<li class="nav-item ms-2">
+<button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#subscribeModal">
+🔒 Go Premium
+</button>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Discover Your Next Favorite Song</h1>
+<p class="lead text-white mb-4">Stream millions of songs, podcasts & albums</p>
+<button class="btn btn-play me-2" data-bs-toggle="modal" data-bs-target="#subscribeModal">
+<i class="bi bi-play-fill"></i> Start Listening
+</button>
+<button class="btn btn-outline-light">
+<i class="bi bi-search"></i> Search Music
+</button>
+</div>
+</section>
+
+<!-- FEATURED PLAYLISTS -->
+<section class="py-5 bg-dark" id="featured">
+<div class="container">
+<h2 class="section-title">Featured Playlists</h2>
+<p class="section-subtitle">What's trending now</p>
+
+<div class="row g-4">
+
+<!-- Playlist 1 -->
+<div class="col-12 col-md-6 col-lg-4">
+<div class="playlist-card position-relative">
+<img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=500" alt="Today's Top Hits">
+<div class="play-overlay">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+<div class="mt-3">
+<h5>Today's Top Hits</h5>
+<p class="text-secondary small">50M Followers</p>
+</div>
+</div>
+</div>
+
+<!-- Playlist 2 -->
+<div class="col-12 col-md-6 col-lg-4">
+<div class="playlist-card position-relative">
+<img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500" alt="Chill Vibes">
+<div class="play-overlay">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+<div class="mt-3">
+<h5>Chill Vibes</h5>
+<p class="text-secondary small">32M Followers</p>
+</div>
+</div>
+</div>
+
+<!-- Playlist 3 -->
+<div class="col-12 col-md-6 col-lg-4">
+<div class="playlist-card position-relative">
+<img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500" alt="Workout Mix">
+<div class="play-overlay">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+<div class="mt-3">
+<h5>Workout Mix</h5>
+<p class="text-secondary small">28M Followers</p>
+</div>
+</div>
+</div>
+
+<!-- Playlist 4 -->
+<div class="col-12 col-md-6 col-lg-4">
+<div class="playlist-card position-relative">
+<img src="https://images.unsplash.com/photo-1514987286974-6c03bf1a1dba?w=500" alt="Indie Gems">
+<div class="play-overlay">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+<div class="mt-3">
+<h5>Indie Gems</h5>
+<p class="text-secondary small">22M Followers</p>
+</div>
+</div>
+</div>
+
+<!-- Playlist 5 -->
+<div class="col-12 col-md-6 col-lg-4">
+<div class="playlist-card position-relative">
+<img src="https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=500" alt="Lo-Fi Study">
+<div class="play-overlay">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+<div class="mt-3">
+<h5>Lo-Fi Study</h5>
+<p class="text-secondary small">45M Followers</p>
+</div>
+</div>
+</div>
+
+<!-- Playlist 6 -->
+<div class="col-12 col-md-6 col-lg-4">
+<div class="playlist-card position-relative">
+<img src="https://images.unsplash.com/photo-1520523839897-bd0b52aaf081?w=500" alt="Summer Hits">
+<div class="play-overlay">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+<div class="mt-3">
+<h5>Summer Hits</h5>
+<p class="text-secondary small">38M Followers</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- MUSIC CAROUSEL -->
+<div id="musicCarousel" class="carousel slide" data-bs-ride="carousel">
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600" class="d-block w-100">
+<div class="carousel-caption">
+<h3>Discover New Music</h3>
+<p>Every day brings new sounds to your ears</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=1600" class="d-block w-100">
+<div class="carousel-caption">
+<h3>Your Personal DJ</h3>
+<p>Curated playlists just for you</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1600" class="d-block w-100">
+<div class="carousel-caption">
+<h3>Feel The Beat</h3>
+<p>High-quality audio streaming</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#musicCarousel" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#musicCarousel" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+</div>
+<!-- STREAMING FEATURES -->
+<section class="py-5 bg-dark" id="about">
+<div class="container">
+<h2 class="section-title text-center">Why SoundWave?</h2>
+<p class="section-subtitle text-center mb-5">The ultimate music experience</p>
+
+<div class="row g-4">
+<div class="col-12 col-md-6 col-lg-3">
+<div class="feature-box">
+<div class="feature-icon"><i class="bi bi-music-note"></i></div>
+<h5>70M+ Songs</h5>
+<p>Unlimited access to millions of tracks from your favorite artists.</p>
+</div>
+</div>
+
+<div class="col-12 col-md-6 col-lg-3">
+<div class="feature-box">
+<div class="feature-icon"><i class="bi bi-ear"></i></div>
+<h5>High Quality</h5>
+<p>Crystal clear audio with lossless streaming support.</p>
+</div>
+</div>
+
+<div class="col-12 col-md-6 col-lg-3">
+<div class="feature-box">
+<div class="feature-icon"><i class="bi bi-person-circle"></i></div>
+<h5>Personalized</h5>
+<p>AI-powered recommendations tailored to your taste.</p>
+</div>
+</div>
+
+<div class="col-12 col-md-6 col-lg-3">
+<div class="feature-box">
+<div class="feature-icon"><i class="bi bi-download"></i></div>
+<h5>Offline Mode</h5>
+<p>Download and enjoy your music anywhere, anytime.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TOP ARTISTS -->
+<section class="py-5 bg-darker" id="artists">
+<div class="container">
+<h2 class="section-title">Top Artists</h2>
+<p class="section-subtitle">Follow your favorites</p>
+
+<div class="row g-4">
+<div class="col-6 col-md-4 col-lg-2 text-center">
+<div class="artist-card position-relative">
+<img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&h=400&fit=crop" class="rounded-circle w-100" alt="Artist 1">
+<div class="play-overlay rounded-circle">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+</div>
+<h6 class="mt-3">The Weeknd</h6>
+<p class="text-secondary small">50M Followers</p>
+</div>
+
+<div class="col-6 col-md-4 col-lg-2 text-center">
+<div class="artist-card position-relative">
+<img src="https://images.unsplash.com/photo-1519395596033-464139ad6fff?w=400&h=400&fit=crop" class="rounded-circle w-100" alt="Artist 2">
+<div class="play-overlay rounded-circle">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+</div>
+<h6 class="mt-3">Taylor Swift</h6>
+<p class="text-secondary small">75M Followers</p>
+</div>
+
+<div class="col-6 col-md-4 col-lg-2 text-center">
+<div class="artist-card position-relative">
+<img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=400&fit=crop" class="rounded-circle w-100" alt="Artist 3">
+<div class="play-overlay rounded-circle">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+</div>
+<h6 class="mt-3">Bad Bunny</h6>
+<p class="text-secondary small">65M Followers</p>
+</div>
+
+<div class="col-6 col-md-4 col-lg-2 text-center">
+<div class="artist-card position-relative">
+<img src="https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=400&h=400&fit=crop" class="rounded-circle w-100" alt="Artist 4">
+<div class="play-overlay rounded-circle">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+</div>
+<h6 class="mt-3">Ariana Grande</h6>
+<p class="text-secondary small">72M Followers</p>
+</div>
+
+<div class="col-6 col-md-4 col-lg-2 text-center">
+<div class="artist-card position-relative">
+<img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&h=400&fit=crop" class="rounded-circle w-100" alt="Artist 5">
+<div class="play-overlay rounded-circle">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+</div>
+<h6 class="mt-3">Drake</h6>
+<p class="text-secondary small">68M Followers</p>
+</div>
+
+<div class="col-6 col-md-4 col-lg-2 text-center">
+<div class="artist-card position-relative">
+<img src="https://images.unsplash.com/photo-1520523839897-bd0b52aaf081?w=400&h=400&fit=crop" class="rounded-circle w-100" alt="Artist 6">
+<div class="play-overlay rounded-circle">
+<div class="play-btn"><i class="bi bi-play-fill"></i></div>
+</div>
+</div>
+<h6 class="mt-3">Billie Eilish</h6>
+<p class="text-secondary small">80M Followers</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TRENDING SONGS -->
+<section class="py-5 bg-dark">
+<div class="container">
+<h2 class="section-title">Trending Now</h2>
+<p class="section-subtitle">The hottest tracks this week</p>
+
+<div class="row g-3">
+<div class="col-12 col-md-6">
+<div class="song-item">
+<img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=100" alt="Song 1">
+<div class="flex-grow-1">
+<h6 class="mb-1">Blinding Lights</h6>
+<p class="text-secondary small mb-0">The Weeknd</p>
+</div>
+<span class="badge badge-premium">Pro</span>
+</div>
+</div>
+
+<div class="col-12 col-md-6">
+<div class="song-item">
+<img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=100" alt="Song 2">
+<div class="flex-grow-1">
+<h6 class="mb-1">Shape of You</h6>
+<p class="text-secondary small mb-0">Ed Sheeran</p>
+</div>
+<span class="badge badge-premium">Pro</span>
+</div>
+</div>
+
+<div class="col-12 col-md-6">
+<div class="song-item">
+<img src="https://images.unsplash.com/photo-1519395596033-464139ad6fff?w=100" alt="Song 3">
+<div class="flex-grow-1">
+<h6 class="mb-1">Anti-Hero</h6>
+<p class="text-secondary small mb-0">Taylor Swift</p>
+</div>
+<span class="badge badge-premium">Pro</span>
+</div>
+</div>
+
+<div class="col-12 col-md-6">
+<div class="song-item">
+<img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100" alt="Song 4">
+<div class="flex-grow-1">
+<h6 class="mb-1">Un x100to</h6>
+<p class="text-secondary small mb-0">Grupo Frontera, Bad Bunny</p>
+</div>
+<span class="badge badge-premium">Pro</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PODCASTS -->
+<section class="py-5 bg-darker" id="podcasts">
+<div class="container">
+<h2 class="section-title">Popular Podcasts</h2>
+<p class="section-subtitle">Subscribe to your favorites</p>
+
+<div class="row g-4">
+<div class="col-12 col-md-6 col-lg-4">
+<div class="album-card">
+<img src="https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=500" alt="Podcast 1">
+<div class="mt-3">
+<h5>Joe Rogan Experience</h5>
+<p class="text-secondary small">3.2M Subscribers</p>
+<button class="btn btn-outline-success btn-sm w-100">Subscribe</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-md-6 col-lg-4">
+<div class="album-card">
+<img src="https://images.unsplash.com/photo-1611339555312-e607c90352fd?w=500" alt="Podcast 2">
+<div class="mt-3">
+<h5>Serial Killers Daily</h5>
+<p class="text-secondary small">2.8M Subscribers</p>
+<button class="btn btn-outline-success btn-sm w-100">Subscribe</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-md-6 col-lg-4">
+<div class="album-card">
+<img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500" alt="Podcast 3">
+<div class="mt-3">
+<h5>TED Talks Daily</h5>
+<p class="text-secondary small">5.1M Subscribers</p>
+<button class="btn btn-outline-success btn-sm w-100">Subscribe</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PREMIUM SECTION -->
+<section class="py-5 bg-dark" id="contact">
+<div class="container">
+<h2 class="section-title text-center">Go Premium</h2>
+<p class="section-subtitle text-center mb-5">Unlimited streaming, no ads</p>
+
+<div class="row">
+<div class="col-md-5 bg-danger p-4 rounded" style="background:linear-gradient(135deg, #1DB954, #1aa34a)!important">
+<h4 class="fw-bold">Premium Benefits</h4>
+<p><i class="bi bi-check-circle"></i> Ad-free listening</p>
+<p><i class="bi bi-check-circle"></i> Offline downloads</p>
+<p><i class="bi bi-check-circle"></i> Play any song anytime</p>
+<p><i class="bi bi-check-circle"></i> Better sound quality</p>
+<h5 class="mt-4">$10.99/month</h5>
+<p class="small">or $109/year</p>
+</div>
+
+<div class="col-md-7 ps-md-4">
+<form>
+<input type="email" class="form-control mb-3" placeholder="Email address" required style="background:#282828;border:none;color:#fff">
+<input type="text" class="form-control mb-3" placeholder="Full Name" required style="background:#282828;border:none;color:#fff">
+<select class="form-control mb-3" style="background:#282828;border:none;color:#b3b3b3">
+<option>Monthly</option>
+<option>Yearly (Save 17%)</option>
+</select>
+<button class="btn btn-success w-100 fw-bold" style="background:#1DB954;border:none">
+Start Free Trial
+</button>
+<p class="small text-secondary mt-3">7 days free, then $10.99/month. Cancel anytime.</p>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SUBSCRIBE MODAL -->
+<div class="modal fade" id="subscribeModal">
+<div class="modal-dialog">
+<div class="modal-content" style="background:#282828;border:none">
+
+<div class="modal-header border-0" style="background:#1DB954">
+<h5 class="text-dark fw-bold">Start Your Premium Trial</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<input type="email" class="form-control mb-3" placeholder="Email Address" style="background:#1f1f1f;border:none;color:#fff">
+<input type="password" class="form-control mb-3" placeholder="Create Password" style="background:#1f1f1f;border:none;color:#fff">
+
+<div class="form-check mb-3">
+<input class="form-check-input" type="checkbox" id="terms" checked>
+<label class="form-check-label text-secondary" for="terms">
+I agree to SoundWave's Terms & Conditions
+</label>
+</div>
+
+<button class="btn w-100" style="background:#1DB954;color:#000;font-weight:700" onclick="subscribePremium()">
+Get Premium
+</button>
+
+<p class="text-secondary small text-center mt-3">7 days free trial • Cancel anytime</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-darker text-white text-center p-4 footer-section">
+<div class="container">
+<div class="row mb-4">
+<div class="col-md-3">
+<h6 class="fw-bold mb-3">Product</h6>
+<p class="small"><a href="#" class="text-secondary text-decoration-none">Premium</a></p>
+<p class="small"><a href="#" class="text-secondary text-decoration-none">Free</a></p>
+</div>
+<div class="col-md-3">
+<h6 class="fw-bold mb-3">Company</h6>
+<p class="small"><a href="#" class="text-secondary text-decoration-none">About Us</a></p>
+<p class="small"><a href="#" class="text-secondary text-decoration-none">Careers</a></p>
+</div>
+<div class="col-md-3">
+<h6 class="fw-bold mb-3">Resources</h6>
+<p class="small"><a href="#" class="text-secondary text-decoration-none">Blog</a></p>
+<p class="small"><a href="#" class="text-secondary text-decoration-none">Help</a></p>
+</div>
+<div class="col-md-3">
+<h6 class="fw-bold mb-3">Follow</h6>
+<p class="small">
+<i class="bi bi-facebook"></i>
+<i class="bi bi-instagram ms-2"></i>
+<i class="bi bi-twitter ms-2"></i>
+<i class="bi bi-youtube ms-2"></i>
+</p>
+</div>
+</div>
+</div>
+
+<p class="small text-secondary">© 2026 SoundWave | All Rights Reserved</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function subscribePremium(){
+alert("🎵 Welcome to SoundWave Premium! Enjoy unlimited streaming with no ads.");
+}
+
+// Add smooth scroll behavior
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if(target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>

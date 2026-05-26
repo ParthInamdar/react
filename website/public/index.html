@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroFlow - Ultimate Hydration Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">💧</span>
+                <h1>HydroFlow</h1>
+            </div>
+            <div class="user-info" id="userInfo">
+                <span id="usernameDisplay">Guest</span>
+                <button class="settings-btn" onclick="showSettings()">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Setup Section -->
+        <section class="setup-section" id="setupSection">
+            <div class="card glass-effect">
+                <h2>Initialize Your Hydration Profile</h2>
+                <p class="subtitle">Configure your personalized hydration journey</p>
+                
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" class="neon-input">
+                </div>
+                
+                <div class="form-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="weight" placeholder="Enter your weight" min="30" max="300" class="neon-input">
+                </div>
+                
+                <div class="form-group">
+                    <label>Activity Level</label>
+                    <select id="activity" class="neon-select">
+                        <option value="sedentary">🪑 Sedentary (little or no exercise)</option>
+                        <option value="light">🚶 Light (1-3 days/week)</option>
+                        <option value="moderate">🏃 Moderate (3-5 days/week)</option>
+                        <option value="active">💪 Active (6-7 days/week)</option>
+                        <option value="very-active">🔥 Very Active (intense daily)</option>
+                    </select>
+                </div>
+                
+                <button class="neon-button" onclick="initializeProfile()">
+                    <span class="button-text">Initialize System</span>
+                    <span class="button-glow"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Dashboard -->
+        <section class="dashboard-section" id="dashboardSection" style="display: none;">
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-card glass-effect">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="dailyGoal">0</div>
+                    <div class="stat-label">Daily Goal (ml)</div>
+                </div>
+                <div class="stat-card glass-effect">
+                    <div class="stat-icon">💧</div>
+                    <div class="stat-value" id="currentIntake">0</div>
+                    <div class="stat-label">Consumed (ml)</div>
+                </div>
+                <div class="stat-card glass-effect">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-value" id="remaining">0</div>
+                    <div class="stat-label">Remaining (ml)</div>
+                </div>
+                <div class="stat-card glass-effect">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="percentage">0%</div>
+                    <div class="stat-label">Progress</div>
+                </div>
+            </div>
+
+            <!-- Water Visualization -->
+            <div class="water-visualization glass-effect">
+                <div class="water-container">
+                    <div class="water-glass">
+                        <div class="water-fill" id="waterFill"></div>
+                        <div class="water-surface"></div>
+                        <div class="bubbles">
+                            <div class="bubble"></div>
+                            <div class="bubble"></div>
+                            <div class="bubble"></div>
+                        </div>
+                    </div>
+                    <div class="water-level-indicator">
+                        <div class="level-mark" style="bottom: 0%">0%</div>
+                        <div class="level-mark" style="bottom: 25%">25%</div>
+                        <div class="level-mark" style="bottom: 50%">50%</div>
+                        <div class="level-mark" style="bottom: 75%">75%</div>
+                        <div class="level-mark" style="bottom: 100%">100%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Add Section -->
+            <div class="quick-add-section glass-effect">
+                <h3>Quick Add Water</h3>
+                <div class="water-buttons">
+                    <button class="water-btn" onclick="addWater(150)">
+                        <span class="btn-icon">🥤</span>
+                        <span>150ml</span>
+                    </button>
+                    <button class="water-btn" onclick="addWater(250)">
+                        <span class="btn-icon">🧃</span>
+                        <span>250ml</span>
+                    </button>
+                    <button class="water-btn" onclick="addWater(350)">
+                        <span class="btn-icon">🍶</span>
+                        <span>350ml</span>
+                    </button>
+                    <button class="water-btn" onclick="addWater(500)">
+                        <span class="btn-icon">🫗</span>
+                        <span>500ml</span>
+                    </button>
+                    <button class="water-btn" onclick="addWater(750)">
+                        <span class="btn-icon">🫙</span>
+                        <span>750ml</span>
+                    </button>
+                    <button class="water-btn" onclick="addWater(1000)">
+                        <span class="btn-icon">🏆</span>
+                        <span>1000ml</span>
+                    </button>
+                </div>
+                <div class="custom-add">
+                    <input type="number" id="customAmount" placeholder="Custom amount (ml)" class="neon-input">
+                    <button class="neon-button" onclick="addCustomWater()">Add</button>
+                </div>
+            </div>
+
+            <!-- Gamification Section -->
+            <div class="gamification-section glass-effect">
+                <div class="streak-display">
+                    <div class="streak-icon">🔥</div>
+                    <div class="streak-info">
+                        <div class="streak-value" id="currentStreak">0</div>
+                        <div class="streak-label">Day Streak</div>
+                    </div>
+                    <div class="streak-best">
+                        <span>Best: </span>
+                        <span id="longestStreak">0</span>
+                    </div>
+                </div>
+                
+                <div class="achievements-display">
+                    <h3>Achievements</h3>
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <div class="achievement locked">
+                            <span class="achievement-icon">🎯</span>
+                            <span class="achievement-name">First Sip</span>
+                        </div>
+                        <div class="achievement locked">
+                            <span class="achievement-icon">💧</span>
+                            <span class="achievement-name">Daily Goal</span>
+                        </div>
+                        <div class="achievement locked">
+                            <span class="achievement-icon">🌊</span>
+                            <span class="achievement-name">1000ml</span>
+                        </div>
+                        <div class="achievement locked">
+                            <span class="achievement-icon">🏆</span>
+                            <span class="achievement-name">2000ml</span>
+                        </div>
+                        <div class="achievement locked">
+                            <span class="achievement-icon">⭐</span>
+                            <span class="achievement-name">3 Day Streak</span>
+                        </div>
+                        <div class="achievement locked">
+                            <span class="achievement-icon">👑</span>
+                            <span class="achievement-name">7 Day Streak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="history-section glass-effect">
+                <h3>Today's Log</h3>
+                <div class="history-list" id="historyList">
+                    <p class="empty-state">No water logged yet today</p>
+                </div>
+            </div>
+
+            <!-- Weekly Stats -->
+            <div class="weekly-section glass-effect">
+                <h3>Weekly Overview</h3>
+                <div class="chart-container">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="neon-button danger" onclick="resetDay()">
+                    <span class="button-text">Reset Day</span>
+                </button>
+                <button class="neon-button" onclick="exportData()">
+                    <span class="button-text">Export Data</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message">Water added successfully!</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

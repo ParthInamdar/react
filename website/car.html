@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Car Dealership</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+}
+
+/* HEADER */
+header{
+    background:#000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    position:sticky;
+    top:0;
+}
+
+header h1{
+    color:gold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:gold;
+}
+
+/* HERO SECTION */
+.hero{
+    text-align:center;
+    padding:100px 20px;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d8?w=1200");
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h2{
+    font-size:50px;
+}
+
+.hero span{
+    color:gold;
+}
+
+.hero p{
+    margin-top:10px;
+    font-size:20px;
+    color:#ddd;
+}
+
+/* SEARCH */
+.search-box{
+    text-align:center;
+    margin:30px;
+}
+
+.search-box input,
+.search-box select{
+    padding:12px;
+    width:250px;
+    border:none;
+    border-radius:8px;
+    margin:10px;
+}
+
+/* CAR SECTION */
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:20px;
+}
+
+.car-card{
+    width:300px;
+    background:#1c1c1c;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+    box-shadow:0 4px 10px rgba(0,0,0,.5);
+}
+
+.car-card:hover{
+    transform:translateY(-10px);
+}
+
+.car-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.car-info{
+    padding:15px;
+}
+
+.car-info h2{
+    margin-bottom:10px;
+}
+
+.price{
+    color:gold;
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.specs{
+    color:#bbb;
+    margin-bottom:15px;
+}
+
+.btns{
+    display:flex;
+    gap:10px;
+}
+
+button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.details-btn{
+    background:gold;
+}
+
+.test-btn{
+    background:#333;
+    color:white;
+}
+
+button:hover{
+    opacity:.8;
+}
+
+/* POPUP */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.8);
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:#1c1c1c;
+    padding:30px;
+    width:350px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.popup-content h2{
+    margin-bottom:20px;
+    color:gold;
+}
+
+.popup-content input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+.popup-content button{
+    width:100%;
+    margin-top:10px;
+}
+
+.close-btn{
+    background:red;
+    color:white;
+}
+
+/* FOOTER */
+footer{
+    background:#000;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>Luxury Cars</h1>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Cars</a>
+        <a href="#">Brands</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h2>Drive Your <span>Dream Car</span></h2>
+    <p>Luxury Cars • Premium Experience • Test Drive</p>
+</section>
+
+<!-- SEARCH -->
+<div class="search-box">
+    <input type="text" id="search" placeholder="Search car...">
+
+    <select id="brandFilter">
+        <option value="all">All Brands</option>
+        <option value="BMW">BMW</option>
+        <option value="Mercedes">Mercedes</option>
+        <option value="Audi">Audi</option>
+        <option value="Ferrari">Ferrari</option>
+        <option value="Lamborghini">Lamborghini</option>
+    </select>
+</div>
+
+<!-- CAR SECTION -->
+<div class="container">
+
+    <!-- BMW -->
+    <div class="car-card" data-brand="BMW">
+        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800">
+        <div class="car-info">
+            <h2>BMW M4</h2>
+            <p class="price">₹1.5 Crore</p>
+            <p class="specs">503 HP • Petrol • Automatic</p>
+
+            <div class="btns">
+                <button class="details-btn"
+                onclick="showDetails('BMW M4 - 503 HP, Automatic, Premium Sports Car')">
+                Details
+                </button>
+
+                <button class="test-btn"
+                onclick="openPopup()">
+                Test Drive
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mercedes -->
+    <div class="car-card" data-brand="Mercedes">
+        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800">
+        <div class="car-info">
+            <h2>Mercedes C-Class</h2>
+            <p class="price">₹75 Lakh</p>
+            <p class="specs">255 HP • Luxury Sedan</p>
+
+            <div class="btns">
+                <button class="details-btn"
+                onclick="showDetails('Mercedes C-Class - Premium Sedan')">
+                Details
+                </button>
+
+                <button class="test-btn"
+                onclick="openPopup()">
+                Test Drive
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audi -->
+    <div class="car-card" data-brand="Audi">
+        <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800">
+        <div class="car-info">
+            <h2>Audi R8</h2>
+            <p class="price">₹2.3 Crore</p>
+            <p class="specs">602 HP • V10 Engine</p>
+
+            <div class="btns">
+                <button class="details-btn"
+                onclick="showDetails('Audi R8 - Supercar with V10 Engine')">
+                Details
+                </button>
+
+                <button class="test-btn"
+                onclick="openPopup()">
+                Test Drive
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ferrari -->
+    <div class="car-card" data-brand="Ferrari">
+        <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=800">
+        <div class="car-info">
+            <h2>Ferrari SF90</h2>
+            <p class="price">₹7 Crore</p>
+            <p class="specs">986 HP • Hybrid Supercar</p>
+
+            <div class="btns">
+                <button class="details-btn"
+                onclick="showDetails('Ferrari SF90 - Hybrid Beast')">
+                Details
+                </button>
+
+                <button class="test-btn"
+                onclick="openPopup()">
+                Test Drive
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lamborghini -->
+    <div class="car-card" data-brand="Lamborghini">
+        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800">
+        <div class="car-info">
+            <h2>Lamborghini Huracan</h2>
+            <p class="price">₹4 Crore</p>
+            <p class="specs">631 HP • V10 Supercar</p>
+
+            <div class="btns">
+                <button class="details-btn"
+                onclick="showDetails('Lamborghini Huracan - Pure Supercar')">
+                Details
+                </button>
+
+                <button class="test-btn"
+                onclick="openPopup()">
+                Test Drive
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- TEST DRIVE POPUP -->
+<div class="popup" id="popup">
+
+    <div class="popup-content">
+        <h2>Book Test Drive</h2>
+
+        <input type="text" placeholder="Enter Name">
+        <input type="email" placeholder="Enter Email">
+        <input type="date">
+
+        <button onclick="bookDrive()">
+            Confirm Booking
+        </button>
+
+        <button class="close-btn"
+        onclick="closePopup()">
+        Close
+        </button>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Luxury Cars | Premium Dealership 🚗</p>
+</footer>
+
+<script>
+function showDetails(car){
+    alert(car);
+}
+
+function openPopup(){
+    document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+function bookDrive(){
+    alert("✅ Test Drive Booked Successfully!");
+    closePopup();
+}
+
+const searchInput =
+document.getElementById("search");
+
+const brandFilter =
+document.getElementById("brandFilter");
+
+const cars =
+document.querySelectorAll(".car-card");
+
+function filterCars(){
+
+    let searchValue =
+    searchInput.value.toLowerCase();
+
+    let selectedBrand =
+    brandFilter.value;
+
+    cars.forEach(car=>{
+
+        let carName =
+        car.innerText.toLowerCase();
+
+        let brand =
+        car.getAttribute("data-brand");
+
+        let matchesSearch =
+        carName.includes(searchValue);
+
+        let matchesBrand =
+        selectedBrand==="all" ||
+        brand===selectedBrand;
+
+        if(matchesSearch && matchesBrand){
+            car.style.display="block";
+        }
+        else{
+            car.style.display="none";
+        }
+
+    });
+}
+
+searchInput.addEventListener(
+"keyup",filterCars
+);
+
+brandFilter.addEventListener(
+"change",filterCars
+);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIVEELITE — Premium Car Rentals</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,600;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { display: ['Exo 2', 'sans-serif'], body: ['DM Sans', 'sans-serif'] },
+      colors: {
+        night: { 950: '#04060D', 900: '#080B14', 800: '#0D1120', 700: '#121829', 600: '#181F32', 500: '#1E263D' },
+        gold: { 300: '#F5D98A', 400: '#ECC84E', 500: '#D4A843', 600: '#B8892F', 700: '#9A6E1E' },
+        silver: { 200: '#E8EAF2', 400: '#9AA0B8', 600: '#636880' }
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #04060D; color: #E8EAF2; font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #04060D; }
+  ::-webkit-scrollbar-thumb { background: #D4A843; border-radius: 2px; }
+
+  .font-display { font-family: 'Exo 2', sans-serif; }
+
+  /* Gold gradient text */
+  .text-gold-grad {
+    background: linear-gradient(135deg, #F5D98A 0%, #D4A843 50%, #B8892F 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  /* Animated grid lines background */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(212,168,67,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,67,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Glowing orb */
+  .orb {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,67,0.18) 0%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  /* Glass card */
+  .glass {
+    background: rgba(13,17,32,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(212,168,67,0.12);
+  }
+  .glass-hover:hover {
+    border-color: rgba(212,168,67,0.35);
+    background: rgba(18,24,41,0.85);
+  }
+
+  /* Car card */
+  .car-card {
+    background: linear-gradient(145deg, #0D1120 0%, #0F1626 100%);
+    border: 1px solid rgba(212,168,67,0.1);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative; overflow: hidden;
+  }
+  .car-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(212,168,67,0.06) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s ease;
+  }
+  .car-card:hover { border-color: rgba(212,168,67,0.4); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,168,67,0.06); }
+  .car-card:hover::before { opacity: 1; }
+
+  /* Gold button */
+  .btn-gold {
+    background: linear-gradient(135deg, #ECC84E 0%, #D4A843 50%, #B8892F 100%);
+    color: #080B14; font-weight: 700; letter-spacing: 0.05em;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+  }
+  .btn-gold::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,168,67,0.4); }
+  .btn-gold:hover::after { opacity: 1; }
+  .btn-gold:active { transform: translateY(0); }
+
+  /* Outline button */
+  .btn-outline {
+    border: 1px solid rgba(212,168,67,0.4); color: #D4A843;
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover { border-color: #D4A843; background: rgba(212,168,67,0.08); }
+
+  /* Nav */
+  .nav-link {
+    color: #9AA0B8; transition: color 0.2s; position: relative; font-size: 14px; font-weight: 500;
+  }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+    background: #D4A843; transition: width 0.3s ease;
+  }
+  .nav-link:hover { color: #E8EAF2; }
+  .nav-link:hover::after { width: 100%; }
+
+  /* Input */
+  .input-dark {
+    background: rgba(13,17,32,0.8); border: 1px solid rgba(212,168,67,0.15);
+    color: #E8EAF2; outline: none; transition: border-color 0.3s;
+  }
+  .input-dark:focus { border-color: rgba(212,168,67,0.5); }
+  .input-dark::placeholder { color: #636880; }
+  .input-dark option { background: #0D1120; color: #E8EAF2; }
+
+  /* Badge */
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 99px; }
+  .badge-gold { background: rgba(212,168,67,0.15); color: #ECC84E; border: 1px solid rgba(212,168,67,0.25); }
+  .badge-green { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(74,222,128,0.2); }
+  .badge-red { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(248,113,113,0.2); }
+
+  /* Star rating */
+  .star { color: #D4A843; font-size: 14px; }
+
+  /* Feature icon */
+  .feat-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: rgba(212,168,67,0.1); border: 1px solid rgba(212,168,67,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Step circle */
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, #D4A843, #9A6E1E);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Exo 2', sans-serif; font-weight: 900; font-size: 18px; color: #04060D;
+    flex-shrink: 0;
+  }
+
+  /* Testimonial card */
+  .testi-card {
+    background: linear-gradient(145deg, #0D1120 0%, #0F1626 100%);
+    border: 1px solid rgba(212,168,67,0.1); border-radius: 16px; padding: 28px;
+    transition: all 0.4s ease;
+  }
+  .testi-card.active { border-color: rgba(212,168,67,0.35); }
+
+  /* Slide-in animation */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Counter animation */
+  .counter { display: inline-block; }
+
+  /* Separator line */
+  .sep { width: 60px; height: 2px; background: linear-gradient(90deg, #D4A843, transparent); margin: 16px 0 24px; }
+
+  /* Car image container */
+  .car-img-wrap { height: 160px; display: flex; align-items: center; justify-content: center; }
+  .car-svg { width: 220px; height: 110px; }
+
+  /* Fuel type pill */
+  .fuel-pill { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #9AA0B8; }
+
+  /* Price tag */
+  .price-day { font-family: 'Exo 2', sans-serif; font-weight: 700; }
+
+  /* Category tabs */
+  .cat-tab {
+    padding: 8px 20px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer;
+    border: 1px solid rgba(212,168,67,0.2); color: #9AA0B8; background: transparent;
+    transition: all 0.3s ease;
+  }
+  .cat-tab.active, .cat-tab:hover { background: rgba(212,168,67,0.12); color: #ECC84E; border-color: rgba(212,168,67,0.4); }
+
+  /* Mobile menu */
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: flex; }
+
+  /* Spinner */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { animation: spin 1s linear infinite; }
+
+  /* Pulse */
+  @keyframes pulse-gold { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .pulse-gold { animation: pulse-gold 2s ease infinite; }
+
+  /* Ticker */
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .ticker-inner { display: flex; animation: ticker 28s linear infinite; white-space: nowrap; }
+  .ticker-inner:hover { animation-play-state: paused; }
+
+  /* Glow line */
+  .glow-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,168,67,0.6), transparent);
+  }
+
+  /* Number input remove arrows */
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+  /* Range slider */
+  input[type=range] { -webkit-appearance: none; height: 4px; background: rgba(212,168,67,0.2); border-radius: 2px; outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: #D4A843; border-radius: 50%; cursor: pointer; }
+
+  @media (max-width: 768px) {
+    .hero-title { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="fixed top-0 left-0 right-0 z-50 glass" style="border-bottom:1px solid rgba(212,168,67,0.1);">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2">
+      <div style="width:32px;height:32px;background:linear-gradient(135deg,#D4A843,#9A6E1E);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 17h18M3 17l2-7h14l2 7M3 17v2h2v-2M19 17v2h2v-2M7 10l1-4h8l1 4" stroke="#04060D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="1.5" fill="#04060D"/><circle cx="16.5" cy="17.5" r="1.5" fill="#04060D"/></svg>
+      </div>
+      <span class="font-display font-bold text-lg tracking-wide text-gold-grad">DRIVEELITE</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#fleet" class="nav-link">Fleet</a>
+      <a href="#how" class="nav-link">How It Works</a>
+      <a href="#features" class="nav-link">Services</a>
+      <a href="#testimonials" class="nav-link">Reviews</a>
+    </div>
+
+    <!-- CTAs -->
+    <div class="hidden md:flex items-center gap-3">
+      <a href="#booking" class="nav-link">Sign In</a>
+      <a href="#booking" class="btn-gold px-5 py-2 rounded-lg text-sm font-display cursor-pointer">Book Now</a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="ham-btn" class="md:hidden flex flex-col gap-1.5 p-2" onclick="toggleMenu()">
+      <span class="block w-5 h-0.5 bg-gold-400 transition-all" id="h1"></span>
+      <span class="block w-5 h-0.5 bg-gold-400 transition-all" id="h2"></span>
+      <span class="block w-5 h-0.5 bg-gold-400 transition-all" id="h3"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden flex-col px-6 pb-4 gap-4 border-t" style="border-color:rgba(212,168,67,0.1);">
+    <a href="#fleet" class="nav-link py-2" onclick="toggleMenu()">Fleet</a>
+    <a href="#how" class="nav-link py-2" onclick="toggleMenu()">How It Works</a>
+    <a href="#features" class="nav-link py-2" onclick="toggleMenu()">Services</a>
+    <a href="#testimonials" class="nav-link py-2" onclick="toggleMenu()">Reviews</a>
+    <a href="#booking" class="btn-gold px-5 py-2 rounded-lg text-sm font-display text-center" onclick="toggleMenu()">Book Now</a>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="relative min-h-screen flex flex-col justify-center pt-16 grid-bg overflow-hidden">
+  <!-- Orbs -->
+  <div class="orb" style="width:700px;height:700px;top:-200px;right:-200px;opacity:0.6;"></div>
+  <div class="orb" style="width:500px;height:500px;bottom:-100px;left:-150px;opacity:0.4;"></div>
+
+  <!-- Animated lines -->
+  <div class="absolute inset-0 pointer-events-none" style="overflow:hidden;">
+    <div style="position:absolute;top:30%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,67,0.15),transparent);"></div>
+    <div style="position:absolute;top:70%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,67,0.08),transparent);"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 py-20 relative z-10 w-full">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Copy -->
+      <div>
+        <div class="flex items-center gap-2 mb-6">
+          <span class="badge badge-gold">✦ Premium Rentals</span>
+          <span class="badge badge-green">Available 24/7</span>
+        </div>
+
+        <h1 class="hero-title font-display font-black leading-tight mb-6" style="font-size:3.8rem;line-height:1.05;">
+          Drive Your<br>
+          <span class="text-gold-grad">Dream Car</span><br>
+          Today
+        </h1>
+
+        <p class="text-silver-400 text-lg leading-relaxed mb-8 max-w-lg">
+          Premium vehicles, transparent pricing, and seamless booking. Experience luxury on every road with DriveElite's curated fleet of 200+ vehicles.
+        </p>
+
+        <!-- Stats row -->
+        <div class="flex gap-8 mb-10">
+          <div>
+            <div class="font-display font-black text-3xl text-gold-grad"><span class="counter" data-target="200">0</span>+</div>
+            <div class="text-silver-600 text-sm mt-1">Vehicles</div>
+          </div>
+          <div style="width:1px;background:rgba(212,168,67,0.15);"></div>
+          <div>
+            <div class="font-display font-black text-3xl text-gold-grad"><span class="counter" data-target="50">0</span>+</div>
+            <div class="text-silver-600 text-sm mt-1">Cities</div>
+          </div>
+          <div style="width:1px;background:rgba(212,168,67,0.15);"></div>
+          <div>
+            <div class="font-display font-black text-3xl text-gold-grad"><span class="counter" data-target="98">0</span>%</div>
+            <div class="text-silver-600 text-sm mt-1">Satisfaction</div>
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <a href="#booking" class="btn-gold px-8 py-3.5 rounded-xl font-display text-sm tracking-wide">Explore Fleet →</a>
+          <a href="#how" class="btn-outline px-8 py-3.5 rounded-xl font-display text-sm tracking-wide">How It Works</a>
+        </div>
+      </div>
+
+      <!-- Right: Featured Car + Booking Widget -->
+      <div class="relative">
+        <!-- Glow behind car -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div style="width:400px;height:200px;background:radial-gradient(ellipse,rgba(212,168,67,0.15) 0%,transparent 70%);filter:blur(20px);"></div>
+        </div>
+
+        <!-- Hero car SVG (Lamborghini-style silhouette) -->
+        <div class="relative flex justify-center mb-6" id="hero-car">
+          <svg viewBox="0 0 480 200" class="w-full max-w-lg" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 20px 40px rgba(0,0,0,0.8));">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#1a1a2e"/>
+                <stop offset="50%" style="stop-color:#0d0d1a"/>
+                <stop offset="100%" style="stop-color:#050510"/>
+              </linearGradient>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#ECC84E"/>
+                <stop offset="100%" style="stop-color:#9A6E1E"/>
+              </linearGradient>
+              <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#4a6fa5;stop-opacity:0.7"/>
+                <stop offset="100%" style="stop-color:#1a3a6a;stop-opacity:0.4"/>
+              </linearGradient>
+            </defs>
+            <!-- Shadow -->
+            <ellipse cx="240" cy="175" rx="200" ry="14" fill="rgba(0,0,0,0.5)"/>
+            <!-- Main body -->
+            <path d="M50 140 L70 95 L110 80 L160 62 L200 55 L260 53 L310 58 L360 70 L400 90 L420 115 L430 140 Z" fill="url(#bodyGrad)" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+            <!-- Roof/cabin -->
+            <path d="M155 95 L185 62 L225 50 L270 48 L305 53 L335 70 L355 90 L155 95Z" fill="url(#glassGrad)" stroke="rgba(74,111,165,0.5)" stroke-width="0.5"/>
+            <!-- Gold stripe -->
+            <path d="M70 115 L420 115" stroke="url(#goldGrad)" stroke-width="2.5"/>
+            <!-- Side detail line -->
+            <path d="M85 130 Q200 125 380 128" stroke="rgba(212,168,67,0.3)" stroke-width="1" fill="none"/>
+            <!-- Headlight -->
+            <ellipse cx="420" cy="105" rx="18" ry="8" fill="none" stroke="rgba(255,220,100,0.5)" stroke-width="1.5"/>
+            <ellipse cx="420" cy="105" rx="10" ry="5" fill="rgba(255,220,100,0.3)"/>
+            <!-- Taillight -->
+            <rect x="52" y="100" width="22" height="6" rx="2" fill="rgba(220,50,50,0.4)" stroke="rgba(220,50,50,0.6)" stroke-width="0.5"/>
+            <!-- Front wheel arch -->
+            <path d="M360 140 Q390 118 420 140" stroke="rgba(212,168,67,0.2)" stroke-width="1" fill="rgba(13,17,32,0.8)"/>
+            <!-- Rear wheel arch -->
+            <path d="M80 140 Q110 118 140 140" stroke="rgba(212,168,67,0.2)" stroke-width="1" fill="rgba(13,17,32,0.8)"/>
+            <!-- Front wheel -->
+            <circle cx="388" cy="148" r="26" fill="#0a0a12" stroke="rgba(212,168,67,0.5)" stroke-width="2"/>
+            <circle cx="388" cy="148" r="16" fill="#080810" stroke="rgba(212,168,67,0.25)" stroke-width="1"/>
+            <circle cx="388" cy="148" r="4" fill="#D4A843"/>
+            <line x1="388" y1="132" x2="388" y2="164" stroke="rgba(212,168,67,0.3)" stroke-width="1"/>
+            <line x1="372" y1="148" x2="404" y2="148" stroke="rgba(212,168,67,0.3)" stroke-width="1"/>
+            <line x1="377" y1="137" x2="399" y2="159" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+            <line x1="377" y1="159" x2="399" y2="137" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+            <!-- Rear wheel -->
+            <circle cx="112" cy="148" r="26" fill="#0a0a12" stroke="rgba(212,168,67,0.5)" stroke-width="2"/>
+            <circle cx="112" cy="148" r="16" fill="#080810" stroke="rgba(212,168,67,0.25)" stroke-width="1"/>
+            <circle cx="112" cy="148" r="4" fill="#D4A843"/>
+            <line x1="112" y1="132" x2="112" y2="164" stroke="rgba(212,168,67,0.3)" stroke-width="1"/>
+            <line x1="96" y1="148" x2="128" y2="148" stroke="rgba(212,168,67,0.3)" stroke-width="1"/>
+            <line x1="101" y1="137" x2="123" y2="159" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+            <line x1="101" y1="159" x2="123" y2="137" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+            <!-- Door handle -->
+            <rect x="240" y="108" width="28" height="4" rx="2" fill="rgba(212,168,67,0.4)"/>
+            <!-- Windshield reflection -->
+            <path d="M170 88 L185 65 L200 57 L210 57 L200 88Z" fill="rgba(255,255,255,0.05)"/>
+          </svg>
+        </div>
+
+        <!-- Car info badge -->
+        <div class="flex justify-center mb-4">
+          <div class="glass px-4 py-2 rounded-full flex items-center gap-3">
+            <span class="badge badge-gold">FEATURED</span>
+            <span class="font-display font-bold text-sm">Lamborghini Huracán</span>
+            <span class="text-gold-400 font-bold text-sm">$299<span class="text-silver-600 font-normal">/day</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Search Bar -->
+    <div id="booking" class="glass rounded-2xl p-6 mt-8 reveal">
+      <h3 class="font-display font-bold text-sm text-silver-400 mb-4 uppercase tracking-widest">Quick Booking</h3>
+      <div class="grid md:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-xs text-silver-600 mb-2 uppercase tracking-wider">Pickup Location</label>
+          <select class="input-dark w-full rounded-xl px-4 py-3 text-sm">
+            <option>Mumbai Airport</option>
+            <option>Delhi Connaught Place</option>
+            <option>Bangalore MG Road</option>
+            <option>Chennai Central</option>
+            <option>Hyderabad HITEC City</option>
+            <option>Ahmedabad SG Highway</option>
+            <option>Pune Koregaon Park</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-silver-600 mb-2 uppercase tracking-wider">Pickup Date</label>
+          <input type="date" class="input-dark w-full rounded-xl px-4 py-3 text-sm" id="pickup-date">
+        </div>
+        <div>
+          <label class="block text-xs text-silver-600 mb-2 uppercase tracking-wider">Return Date</label>
+          <input type="date" class="input-dark w-full rounded-xl px-4 py-3 text-sm" id="return-date">
+        </div>
+        <div class="flex items-end">
+          <button onclick="searchCars()" class="btn-gold w-full py-3 rounded-xl font-display text-sm tracking-wide">Search Cars</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Down arrow -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+    <span class="text-silver-600 text-xs tracking-widest uppercase">Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8l5 5 5-5" stroke="#636880" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<!-- ========== TICKER ========== -->
+<div class="py-4 overflow-hidden" style="border-top:1px solid rgba(212,168,67,0.08);border-bottom:1px solid rgba(212,168,67,0.08);background:rgba(212,168,67,0.03);">
+  <div class="ticker-inner">
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#636880;letter-spacing:0.1em;padding:0 32px;">✦ FREE DELIVERY &amp; PICKUP</span>
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#D4A843;letter-spacing:0.1em;padding:0 32px;">✦ 200+ PREMIUM VEHICLES</span>
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#636880;letter-spacing:0.1em;padding:0 32px;">✦ 24/7 ROADSIDE ASSISTANCE</span>
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#D4A843;letter-spacing:0.1em;padding:0 32px;">✦ ZERO HIDDEN FEES</span>
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#636880;letter-spacing:0.1em;padding:0 32px;">✦ FULLY INSURED</span>
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#D4A843;letter-spacing:0.1em;padding:0 32px;">✦ LOYALTY REWARDS</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#636880;letter-spacing:0.1em;padding:0 32px;">✦ FREE DELIVERY &amp; PICKUP</span>
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#D4A843;letter-spacing:0.1em;padding:0 32px;">✦ 200+ PREMIUM VEHICLES</span>
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#636880;letter-spacing:0.1em;padding:0 32px;">✦ 24/7 ROADSIDE ASSISTANCE</span>
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#D4A843;letter-spacing:0.1em;padding:0 32px;">✦ ZERO HIDDEN FEES</span>
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#636880;letter-spacing:0.1em;padding:0 32px;">✦ FULLY INSURED</span>
+    <span class="ticker-item" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:#D4A843;letter-spacing:0.1em;padding:0 32px;">✦ LOYALTY REWARDS</span>
+  </div>
+</div>
+
+<!-- ========== FLEET ========== -->
+<section id="fleet" class="py-24 max-w-7xl mx-auto px-6">
+  <div class="text-center mb-14 reveal">
+    <span class="badge badge-gold mb-4 inline-block">Our Fleet</span>
+    <h2 class="font-display font-black text-4xl md:text-5xl mb-4">Choose Your <span class="text-gold-grad">Perfect Ride</span></h2>
+    <p class="text-silver-400 max-w-xl mx-auto">Every vehicle in our fleet is meticulously maintained and ready for an unforgettable journey.</p>
+    <div class="sep mx-auto"></div>
+  </div>
+
+  <!-- Category tabs -->
+  <div class="flex flex-wrap justify-center gap-3 mb-10 reveal">
+    <button class="cat-tab active" onclick="filterCars('all', this)">All Vehicles</button>
+    <button class="cat-tab" onclick="filterCars('supercar', this)">Supercars</button>
+    <button class="cat-tab" onclick="filterCars('suv', this)">SUVs</button>
+    <button class="cat-tab" onclick="filterCars('sedan', this)">Sedans</button>
+    <button class="cat-tab" onclick="filterCars('electric', this)">Electric</button>
+  </div>
+
+  <!-- Cars Grid -->
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="cars-grid">
+    <!-- Cards injected by JS -->
+  </div>
+
+  <div class="text-center mt-10 reveal">
+    <button class="btn-outline px-8 py-3 rounded-xl font-display text-sm tracking-wide">View All 200+ Vehicles →</button>
+  </div>
+</section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section id="how" class="py-24 relative" style="background:linear-gradient(180deg,#04060D 0%,#080B14 50%,#04060D 100%);">
+  <div class="orb" style="width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.3;"></div>
+  <div class="max-w-5xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-16 reveal">
+      <span class="badge badge-gold mb-4 inline-block">Simple Process</span>
+      <h2 class="font-display font-black text-4xl md:text-5xl mb-4">How It <span class="text-gold-grad">Works</span></h2>
+      <p class="text-silver-400 max-w-xl mx-auto">Book your dream car in under 3 minutes. No paperwork, no hassle.</p>
+      <div class="sep mx-auto"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Step 1 -->
+      <div class="text-center reveal" style="transition-delay:0s;">
+        <div class="flex justify-center mb-6">
+          <div class="relative">
+            <div class="step-num">01</div>
+            <div style="position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(212,168,67,0.25);"></div>
+          </div>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-3">Choose & Book</h3>
+        <p class="text-silver-400 text-sm leading-relaxed">Browse our curated fleet, pick your dates and location. Confirm your booking instantly online — no phone calls needed.</p>
+        <div class="flex justify-center mt-6">
+          <svg class="text-gold-400" width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="8" y="6" width="24" height="28" rx="3" stroke="#D4A843" stroke-width="1.5"/>
+            <line x1="13" y1="14" x2="27" y2="14" stroke="#D4A843" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="13" y1="19" x2="24" y2="19" stroke="rgba(212,168,67,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="13" y1="24" x2="21" y2="24" stroke="rgba(212,168,67,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Connector -->
+      <div class="hidden md:flex items-center justify-center relative" style="top:-30px;">
+        <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,67,0.3),transparent);"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="text-center reveal" style="transition-delay:0.15s;">
+        <div class="flex justify-center mb-6">
+          <div class="relative">
+            <div class="step-num">02</div>
+            <div style="position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(212,168,67,0.25);"></div>
+          </div>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-3">We Deliver</h3>
+        <p class="text-silver-400 text-sm leading-relaxed">Our team delivers the car directly to your hotel, office, or airport. Spotless, fueled, and ready to drive.</p>
+        <div class="flex justify-center mt-6">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M6 26 L8 16 L16 14 L24 12 L30 14 L34 20 L34 26Z" stroke="#D4A843" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="13" cy="28" r="4" stroke="#D4A843" stroke-width="1.5"/>
+            <circle cx="28" cy="28" r="4" stroke="#D4A843" stroke-width="1.5"/>
+            <path d="M17 28 L24 28" stroke="rgba(212,168,67,0.4)" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 separately centered -->
+    <div class="max-w-xs mx-auto text-center mt-8 md:mt-0 reveal" style="transition-delay:0.3s;">
+      <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,67,0.2),transparent);margin-bottom:32px;" class="hidden md:block"></div>
+      <div class="flex justify-center mb-6">
+        <div class="relative">
+          <div class="step-num">03</div>
+          <div style="position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(212,168,67,0.25);"></div>
+        </div>
+      </div>
+      <h3 class="font-display font-bold text-xl mb-3">Drive & Return</h3>
+      <p class="text-silver-400 text-sm leading-relaxed">Enjoy your journey with 24/7 support. Return the car at your convenience — we handle the rest.</p>
+      <div class="flex justify-center mt-6">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <path d="M20 8 L28 12 L28 22 Q28 28 20 32 Q12 28 12 22 L12 12 Z" stroke="#D4A843" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M16 20 L19 23 L25 17" stroke="#D4A843" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURES ========== -->
+<section id="features" class="py-24 max-w-7xl mx-auto px-6">
+  <div class="grid lg:grid-cols-2 gap-16 items-center">
+    <!-- Left -->
+    <div class="reveal">
+      <span class="badge badge-gold mb-4 inline-block">Why DriveElite</span>
+      <h2 class="font-display font-black text-4xl md:text-5xl mb-4">The Elite <span class="text-gold-grad">Difference</span></h2>
+      <div class="sep"></div>
+      <p class="text-silver-400 leading-relaxed mb-8">We don't just rent cars — we craft automotive experiences. Every interaction is designed to be effortless, every vehicle exceptional.</p>
+
+      <div class="space-y-5">
+        <div class="flex gap-4 items-start p-4 rounded-xl glass-hover glass transition-all">
+          <div class="feat-icon flex-shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4A843" stroke-width="1.8" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base mb-1">Fully Insured Fleet</h4>
+            <p class="text-silver-400 text-sm leading-relaxed">Comprehensive insurance coverage on every vehicle. Drive with complete peace of mind.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start p-4 rounded-xl glass-hover glass transition-all">
+          <div class="feat-icon flex-shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4A843" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base mb-1">Flexible Hourly & Daily Plans</h4>
+            <p class="text-silver-400 text-sm leading-relaxed">Rent by the hour, day, or month. Pricing that fits every journey length perfectly.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start p-4 rounded-xl glass-hover glass transition-all">
+          <div class="feat-icon flex-shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4A843" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base mb-1">Doorstep Delivery</h4>
+            <p class="text-silver-400 text-sm leading-relaxed">We deliver and pick up anywhere in the city. Your time is too valuable for detours.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start p-4 rounded-xl glass-hover glass transition-all">
+          <div class="feat-icon flex-shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4A843" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base mb-1">24/7 Support</h4>
+            <p class="text-silver-400 text-sm leading-relaxed">Round-the-clock concierge and roadside assistance. We're always just a call away.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Stats Panel -->
+    <div class="reveal">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="glass rounded-2xl p-6 text-center">
+          <div class="font-display font-black text-5xl text-gold-grad mb-2">4.9</div>
+          <div class="flex justify-center gap-1 mb-2">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <div class="text-silver-400 text-sm">Average Rating</div>
+        </div>
+
+        <div class="glass rounded-2xl p-6 text-center">
+          <div class="font-display font-black text-5xl text-gold-grad mb-2">12K+</div>
+          <div class="text-silver-400 text-sm mt-4">Happy Customers</div>
+        </div>
+
+        <div class="glass rounded-2xl p-6 text-center">
+          <div class="font-display font-black text-5xl text-gold-grad mb-2">50+</div>
+          <div class="text-silver-400 text-sm mt-4">Cities Covered</div>
+        </div>
+
+        <div class="glass rounded-2xl p-6 text-center" style="background:linear-gradient(135deg,rgba(212,168,67,0.12) 0%,rgba(212,168,67,0.04) 100%);">
+          <div class="font-display font-black text-4xl text-gold-grad mb-2">Zero</div>
+          <div class="text-silver-400 text-sm mt-2">Hidden Fees</div>
+          <div class="mt-3">
+            <span class="badge badge-gold">Guaranteed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-6 glass rounded-2xl p-6" style="border-color:rgba(212,168,67,0.2);">
+        <div class="flex items-center gap-4">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#D4A843,#9A6E1E);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#04060D" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-0.5">Need help choosing?</div>
+            <div class="text-silver-400 text-xs">Call our experts: <span class="text-gold-400">+91 98765 43210</span></div>
+          </div>
+          <div class="ml-auto">
+            <a href="tel:+919876543210" class="btn-outline px-4 py-2 rounded-lg text-xs font-display">Call Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section id="testimonials" class="py-24" style="background:#080B14;">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <span class="badge badge-gold mb-4 inline-block">Reviews</span>
+      <h2 class="font-display font-black text-4xl md:text-5xl mb-4">What Drivers <span class="text-gold-grad">Say</span></h2>
+      <p class="text-silver-400 max-w-md mx-auto">Real experiences from real customers who've chosen the elite way to drive.</p>
+      <div class="sep mx-auto"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6" id="testimonials-grid">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- Navigation dots -->
+    <div class="flex justify-center gap-2 mt-8" id="testi-dots"></div>
+  </div>
+</section>
+
+<!-- ========== PRICE CALCULATOR ========== -->
+<section class="py-24 max-w-4xl mx-auto px-6">
+  <div class="glass rounded-3xl p-8 reveal" style="border-color:rgba(212,168,67,0.2);">
+    <div class="text-center mb-8">
+      <span class="badge badge-gold mb-4 inline-block">Estimate</span>
+      <h2 class="font-display font-black text-3xl mb-2">Price <span class="text-gold-grad">Calculator</span></h2>
+      <p class="text-silver-400 text-sm">Get an instant price estimate for your rental</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="space-y-5">
+        <div>
+          <label class="block text-xs text-silver-600 mb-2 uppercase tracking-wider">Vehicle Category</label>
+          <select id="calc-car" class="input-dark w-full rounded-xl px-4 py-3 text-sm" onchange="calcPrice()">
+            <option value="49">Economy — from ₹3,500/day</option>
+            <option value="89">Sedan — from ₹6,500/day</option>
+            <option value="149">SUV — from ₹11,000/day</option>
+            <option value="199">Luxury Sedan — from ₹15,000/day</option>
+            <option value="299">Supercar — from ₹22,000/day</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex justify-between mb-2">
+            <label class="text-xs text-silver-600 uppercase tracking-wider">Number of Days</label>
+            <span class="text-gold-400 font-display font-bold text-sm" id="days-val">3 days</span>
+          </div>
+          <input type="range" min="1" max="30" value="3" id="calc-days" oninput="calcPrice()" class="w-full">
+        </div>
+
+        <div>
+          <label class="block text-xs text-silver-600 mb-3 uppercase tracking-wider">Add-ons</label>
+          <div class="space-y-2">
+            <label class="flex items-center gap-3 cursor-pointer group">
+              <input type="checkbox" id="addon-gps" onchange="calcPrice()" class="accent-yellow-500">
+              <span class="text-sm text-silver-200 group-hover:text-gold-400 transition-colors">GPS Navigation <span class="text-silver-600">(+₹500/day)</span></span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer group">
+              <input type="checkbox" id="addon-driver" onchange="calcPrice()" class="accent-yellow-500">
+              <span class="text-sm text-silver-200 group-hover:text-gold-400 transition-colors">Professional Driver <span class="text-silver-600">(+₹2,500/day)</span></span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer group">
+              <input type="checkbox" id="addon-insurance" onchange="calcPrice()" class="accent-yellow-500">
+              <span class="text-sm text-silver-200 group-hover:text-gold-400 transition-colors">Premium Insurance <span class="text-silver-600">(+₹800/day)</span></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price display -->
+      <div class="flex flex-col justify-center items-center text-center rounded-2xl p-6" style="background:linear-gradient(135deg,rgba(212,168,67,0.08) 0%,rgba(212,168,67,0.03) 100%);border:1px solid rgba(212,168,67,0.15);">
+        <p class="text-silver-600 text-xs uppercase tracking-widest mb-3">Estimated Total</p>
+        <div class="font-display font-black text-5xl text-gold-grad mb-2" id="calc-total">₹10,500</div>
+        <div class="text-silver-600 text-sm mb-6" id="calc-breakdown">₹3,500/day × 3 days</div>
+        <div class="glow-line w-full mb-6"></div>
+        <div class="text-xs text-silver-600 mb-6">Inclusive of GST · Free delivery & pickup · 24/7 support</div>
+        <a href="#booking" class="btn-gold px-8 py-3 rounded-xl font-display text-sm tracking-wide w-full text-center">Book at This Price</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BANNER ========== -->
+<section class="py-20 relative overflow-hidden" style="background:linear-gradient(135deg,#0D1120 0%,#121829 100%);">
+  <div class="orb" style="width:500px;height:500px;top:-100px;right:-100px;opacity:0.5;"></div>
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+    <h2 class="font-display font-black text-4xl md:text-6xl mb-6">
+      Ready to <span class="text-gold-grad">Drive Elite?</span>
+    </h2>
+    <p class="text-silver-400 text-lg mb-8 max-w-xl mx-auto">Join 12,000+ satisfied customers. Your dream car is just a few clicks away.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#fleet" class="btn-gold px-10 py-4 rounded-xl font-display text-base tracking-wide">Browse Fleet</a>
+      <a href="tel:+919876543210" class="btn-outline px-10 py-4 rounded-xl font-display text-base tracking-wide">Call Us Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="py-16 px-6" style="border-top:1px solid rgba(212,168,67,0.08);">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div style="width:32px;height:32px;background:linear-gradient(135deg,#D4A843,#9A6E1E);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 17h18M3 17l2-7h14l2 7M3 17v2h2v-2M19 17v2h2v-2M7 10l1-4h8l1 4" stroke="#04060D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="1.5" fill="#04060D"/><circle cx="16.5" cy="17.5" r="1.5" fill="#04060D"/></svg>
+          </div>
+          <span class="font-display font-bold text-lg text-gold-grad">DRIVEELITE</span>
+        </div>
+        <p class="text-silver-600 text-sm leading-relaxed mb-4">Premium car rentals for those who demand nothing but the finest automotive experiences.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center glass btn-outline text-gold-400">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center glass btn-outline text-gold-400">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center glass btn-outline text-gold-400">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h5 class="font-display font-bold text-sm uppercase tracking-widest text-silver-400 mb-4">Fleet</h5>
+        <ul class="space-y-2 text-silver-600 text-sm">
+          <li><a href="#fleet" class="hover:text-gold-400 transition-colors">Supercars</a></li>
+          <li><a href="#fleet" class="hover:text-gold-400 transition-colors">SUVs</a></li>
+          <li><a href="#fleet" class="hover:text-gold-400 transition-colors">Sedans</a></li>
+          <li><a href="#fleet" class="hover:text-gold-400 transition-colors">Electric</a></li>
+          <li><a href="#fleet" class="hover:text-gold-400 transition-colors">Economy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-display font-bold text-sm uppercase tracking-widest text-silver-400 mb-4">Company</h5>
+        <ul class="space-y-2 text-silver-600 text-sm">
+          <li><a href="#" class="hover:text-gold-400 transition-colors">About Us</a></li>
+          <li><a href="#" class="hover:text-gold-400 transition-colors">Careers</a></li>
+          <li><a href="#" class="hover:text-gold-400 transition-colors">Press</a></li>
+          <li><a href="#" class="hover:text-gold-400 transition-colors">Partners</a></li>
+          <li><a href="#" class="hover:text-gold-400 transition-colors">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-display font-bold text-sm uppercase tracking-widest text-silver-400 mb-4">Contact</h5>
+        <ul class="space-y-3 text-silver-600 text-sm">
+          <li class="flex gap-2 items-start">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#636880" stroke-width="1.5" class="mt-0.5 flex-shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            SG Highway, Ahmedabad, Gujarat 380015
+          </li>
+          <li class="flex gap-2 items-center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#636880" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.13 12.72a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 98765 43210
+          </li>
+          <li class="flex gap-2 items-center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#636880" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            hello@driveelite.in
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="glow-line mb-6"></div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-silver-600 text-xs">
+      <span>© 2025 DriveElite. All rights reserved.</span>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-gold-400 transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-gold-400 transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-gold-400 transition-colors">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== MODAL: Car Detail ========== -->
+<div id="car-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4" style="display:none!important;background:rgba(4,6,13,0.9);backdrop-filter:blur(8px);">
+  <div class="glass rounded-3xl max-w-2xl w-full p-8 relative" style="border-color:rgba(212,168,67,0.25);max-height:90vh;overflow-y:auto;">
+    <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full glass flex items-center justify-center text-silver-400 hover:text-gold-400 transition-colors">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div id="toast" class="fixed bottom-8 right-8 z-[200] glass px-5 py-3 rounded-xl flex items-center gap-3 transition-all duration-300" style="display:none;border-color:rgba(212,168,67,0.3);transform:translateY(20px);opacity:0;">
+  <span class="text-gold-400">✦</span>
+  <span class="text-sm" id="toast-text"></span>
+</div>
+
+<script>
+// =========== DATA ===========
+const cars = [
+  { id:1, name:'Lamborghini Huracán', brand:'Lamborghini', cat:'supercar', price:22000, seats:2, fuel:'Petrol', trans:'Automatic', rating:5.0, reviews:48, badge:'Bestseller', avail:true,
+    specs:{power:'630 HP',speed:'325 km/h',fuel:'12L/100km',acc:'2.9s'},
+    icon:'🏎️', color:'#ff6b35' },
+  { id:2, name:'Porsche 911 Turbo S', brand:'Porsche', cat:'supercar', price:18000, seats:2, fuel:'Petrol', trans:'Automatic', rating:4.9, reviews:36, badge:'Popular', avail:true,
+    specs:{power:'650 HP',speed:'330 km/h',fuel:'11L/100km',acc:'2.7s'},
+    icon:'🚗', color:'#6b8cff' },
+  { id:3, name:'BMW X7 xDrive', brand:'BMW', cat:'suv', price:12500, seats:7, fuel:'Diesel', trans:'Automatic', rating:4.8, reviews:62, badge:'Family Pick', avail:true,
+    specs:{power:'340 HP',speed:'250 km/h',fuel:'9L/100km',acc:'5.8s'},
+    icon:'🚙', color:'#4a90d9' },
+  { id:4, name:'Mercedes S-Class', brand:'Mercedes', cat:'sedan', price:15000, seats:5, fuel:'Petrol', trans:'Automatic', rating:4.9, reviews:89, badge:'Luxury', avail:true,
+    specs:{power:'503 HP',speed:'250 km/h',fuel:'10L/100km',acc:'4.4s'},
+    icon:'🚘', color:'#c0c0c0' },
+  { id:5, name:'Tesla Model S Plaid', brand:'Tesla', cat:'electric', price:14000, seats:5, fuel:'Electric', trans:'Automatic', rating:4.8, reviews:74, badge:'Eco Elite', avail:true,
+    specs:{power:'1020 HP',speed:'322 km/h',fuel:'0L/100km',acc:'1.99s'},
+    icon:'⚡', color:'#00d4aa' },
+  { id:6, name:'Ferrari Roma', brand:'Ferrari', cat:'supercar', price:28000, seats:2, fuel:'Petrol', trans:'Automatic', rating:5.0, reviews:22, badge:'Exclusive', avail:false,
+    specs:{power:'620 HP',speed:'320 km/h',fuel:'13L/100km',acc:'3.4s'},
+    icon:'🔴', color:'#ff2020' },
+  { id:7, name:'Range Rover Vogue', brand:'Land Rover', cat:'suv', price:13500, seats:5, fuel:'Diesel', trans:'Automatic', rating:4.7, reviews:55, badge:'Off-Road', avail:true,
+    specs:{power:'400 HP',speed:'225 km/h',fuel:'11L/100km',acc:'5.5s'},
+    icon:'🏔️', color:'#8b7355' },
+  { id:8, name:'Audi RS e-tron GT', brand:'Audi', cat:'electric', price:16500, seats:5, fuel:'Electric', trans:'Automatic', rating:4.8, reviews:41, badge:'New Arrival', avail:true,
+    specs:{power:'598 HP',speed:'250 km/h',fuel:'0L/100km',acc:'3.3s'},
+    icon:'⚡', color:'#b0b0c0' },
+  { id:9, name:'BMW 7 Series M760e', brand:'BMW', cat:'sedan', price:11000, seats:5, fuel:'Hybrid', trans:'Automatic', rating:4.7, reviews:67, badge:'Business', avail:true,
+    specs:{power:'571 HP',speed:'250 km/h',fuel:'4L/100km',acc:'4.3s'},
+    icon:'💼', color:'#1c6eb4' },
+];
+
+const testimonials = [
+  { name:'Arjun Mehta', city:'Mumbai', rating:5, role:'CEO, TechVentures',
+    text:'DriveElite delivered a Porsche 911 to my hotel at 6 AM. Absolutely spotless, fueled up, and the concierge was incredibly professional. Worth every rupee.', avatar:'AM' },
+  { name:'Priya Sharma', city:'Delhi', rating:5, role:'Travel Blogger',
+    text:'Rented the Tesla Model S for a Rajasthan road trip. The car was immaculate and the booking process took under 2 minutes. Their 24/7 support saved me when I had a charging question at 2 AM!', avatar:'PS' },
+  { name:'Rahul Gupta', city:'Bangalore', rating:5, role:'Entrepreneur',
+    text:'Booked the Lamborghini Huracán for my anniversary. My wife was speechless. DriveElite made the entire experience feel like we owned the car. Incredible service.', avatar:'RG' },
+  { name:'Sneha Patel', city:'Ahmedabad', rating:4, role:'HR Director',
+    text:'The BMW X7 was perfect for our family road trip. Clean, fully serviced, and delivered right to our door. Kids loved the space. Will book again for sure.', avatar:'SP' },
+  { name:'Vikram Singh', city:'Hyderabad', rating:5, role:'Film Director',
+    text:'Used DriveElite for an entire film shoot week. Three different cars, zero issues. The team was incredibly accommodating with our last-minute schedule changes.', avatar:'VS' },
+  { name:'Ananya Krishnan', city:'Chennai', rating:5, role:'Architect',
+    text:'The Ferrari Roma exceeded every expectation. Delivered on time, in pristine condition, with a detailed handover from their expert. DriveElite truly understand luxury.', avatar:'AK' },
+];
+
+// =========== RENDER CARS ===========
+function getCarSVG(car) {
+  const c = car.color;
+  return `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:220px;">
+    <defs>
+      <linearGradient id="cg${car.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:${c};stop-opacity:0.3"/>
+        <stop offset="100%" style="stop-color:${c};stop-opacity:0.05"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="140" cy="102" rx="120" ry="8" fill="rgba(0,0,0,0.4)"/>
+    <path d="M25 85 L40 52 L75 40 L110 33 L155 31 L190 35 L220 48 L245 68 L252 85Z" fill="url(#cg${car.id})" stroke="${c}" stroke-width="0.8" stroke-opacity="0.6"/>
+    <path d="M95 52 L115 35 L145 29 L175 30 L198 40 L210 55 L95 55Z" fill="${c}" fill-opacity="0.12" stroke="${c}" stroke-width="0.5" stroke-opacity="0.4"/>
+    <line x1="35" y1="70" x2="248" y2="70" stroke="${c}" stroke-width="1.2" stroke-opacity="0.5"/>
+    <ellipse cx="228" cy="62" rx="12" ry="6" fill="none" stroke="${c}" stroke-width="0.8" stroke-opacity="0.4"/>
+    <rect x="27" y="60" width="15" height="5" rx="1" fill="rgba(220,60,60,0.35)" stroke="rgba(220,60,60,0.5)" stroke-width="0.5"/>
+    <circle cx="220" cy="94" r="18" fill="#080810" stroke="${c}" stroke-width="1.2" stroke-opacity="0.7"/>
+    <circle cx="220" cy="94" r="10" fill="#040408" stroke="${c}" stroke-width="0.5" stroke-opacity="0.4"/>
+    <circle cx="220" cy="94" r="3" fill="${c}" fill-opacity="0.8"/>
+    <line x1="220" y1="76" x2="220" y2="112" stroke="${c}" stroke-width="0.7" stroke-opacity="0.4"/>
+    <line x1="202" y1="94" x2="238" y2="94" stroke="${c}" stroke-width="0.7" stroke-opacity="0.4"/>
+    <circle cx="60" cy="94" r="18" fill="#080810" stroke="${c}" stroke-width="1.2" stroke-opacity="0.7"/>
+    <circle cx="60" cy="94" r="10" fill="#040408" stroke="${c}" stroke-width="0.5" stroke-opacity="0.4"/>
+    <circle cx="60" cy="94" r="3" fill="${c}" fill-opacity="0.8"/>
+    <line x1="60" y1="76" x2="60" y2="112" stroke="${c}" stroke-width="0.7" stroke-opacity="0.4"/>
+    <line x1="42" y1="94" x2="78" y2="94" stroke="${c}" stroke-width="0.7" stroke-opacity="0.4"/>
+    <rect x="145" y="63" width="18" height="3" rx="1.5" fill="${c}" fill-opacity="0.5"/>
+  </svg>`;
+}
+
+function renderCars(filter='all') {
+  const grid = document.getElementById('cars-grid');
+  const filtered = filter === 'all' ? cars : cars.filter(c => c.cat === filter);
+  grid.innerHTML = filtered.map(car => `
+    <div class="car-card rounded-2xl p-6 cursor-pointer" onclick="openCarModal(${car.id})">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <span class="badge ${car.avail ? 'badge-green' : 'badge-red'} mb-2 inline-block">${car.avail ? '● Available' : '● Booked'}</span>
+          <div class="badge badge-gold inline-block ml-2">${car.badge}</div>
+        </div>
+        <div class="text-right">
+          <div class="flex justify-end gap-0.5 mb-1">${'★'.repeat(Math.floor(car.rating))}</div>
+          <div class="text-silver-600 text-xs">${car.rating} (${car.reviews})</div>
+        </div>
+      </div>
+
+      <div class="car-img-wrap mb-4">
+        ${getCarSVG(car)}
+      </div>
+
+      <h3 class="font-display font-bold text-lg mb-1">${car.name}</h3>
+      <p class="text-silver-600 text-xs mb-4">${car.brand} · ${car.cat.toUpperCase()}</p>
+
+      <div class="flex gap-4 mb-5">
+        <div class="fuel-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14M3 22h18M5 22V12"/></svg>
+          ${car.fuel}
+        </div>
+        <div class="fuel-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          ${car.trans}
+        </div>
+        <div class="fuel-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          ${car.seats} seats
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-4" style="border-top:1px solid rgba(212,168,67,0.1);">
+        <div>
+          <div class="price-day text-2xl text-gold-grad">₹${car.price.toLocaleString()}</div>
+          <div class="text-silver-600 text-xs">per day</div>
+        </div>
+        <button class="btn-gold px-4 py-2 rounded-lg text-xs font-display tracking-wide" ${!car.avail?'disabled style="opacity:0.5;cursor:not-allowed;"':''}>
+          ${car.avail ? 'Book Now' : 'Unavailable'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCars(cat, btn) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCars(cat);
+}
+
+// =========== TESTIMONIALS ===========
+function renderTestimonials() {
+  const grid = document.getElementById('testimonials-grid');
+  grid.innerHTML = testimonials.slice(0,3).map((t,i) => `
+    <div class="testi-card ${i===1?'active':''}">
+      <div class="flex gap-1 mb-4">${'★'.repeat(t.rating)}<span class="text-silver-600 text-sm ml-1">${t.rating}.0</span></div>
+      <p class="text-silver-200 text-sm leading-relaxed mb-5">"${t.text}"</p>
+      <div class="flex items-center gap-3">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,rgba(212,168,67,0.3),rgba(212,168,67,0.1));display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-weight:700;font-size:13px;color:#D4A843;flex-shrink:0;border:1px solid rgba(212,168,67,0.2);">${t.avatar}</div>
+        <div>
+          <div class="font-display font-bold text-sm">${t.name}</div>
+          <div class="text-silver-600 text-xs">${t.role} · ${t.city}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// =========== CAR MODAL ===========
+function openCarModal(id) {
+  const car = cars.find(c => c.id === id);
+  const modal = document.getElementById('car-modal');
+  document.getElementById('modal-content').innerHTML = `
+    <div class="mb-6 flex justify-between items-start">
+      <div>
+        <div class="flex gap-2 mb-2">
+          <span class="badge ${car.avail?'badge-green':'badge-red'}">${car.avail?'● Available Now':'● Currently Booked'}</span>
+          <span class="badge badge-gold">${car.badge}</span>
+        </div>
+        <h2 class="font-display font-black text-3xl">${car.name}</h2>
+        <p class="text-silver-600 text-sm mt-1">${car.brand} · ${car.cat.toUpperCase()}</p>
+      </div>
+      <div class="text-right">
+        <div class="font-display font-black text-3xl text-gold-grad">₹${car.price.toLocaleString()}</div>
+        <div class="text-silver-600 text-xs">per day</div>
+      </div>
+    </div>
+
+    <div class="flex justify-center py-4 mb-6" style="background:rgba(13,17,32,0.5);border-radius:16px;">
+      ${getCarSVG(car)}
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      ${Object.entries(car.specs).map(([k,v]) => `
+        <div class="text-center p-3 rounded-xl" style="background:rgba(212,168,67,0.06);border:1px solid rgba(212,168,67,0.12);">
+          <div class="font-display font-bold text-base text-gold-grad">${v}</div>
+          <div class="text-silver-600 text-xs mt-1 capitalize">${k==='acc'?'0-100 km/h':k==='speed'?'Top Speed':k==='fuel'?'Consumption':'Power'}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="flex gap-4 mb-4">
+      <div class="fuel-pill text-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/></svg> ${car.fuel}</div>
+      <div class="fuel-pill text-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg> ${car.trans}</div>
+      <div class="fuel-pill text-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> ${car.seats} seats</div>
+      <div class="flex items-center gap-1 text-sm"><span style="color:#D4A843;">★</span> <span class="text-silver-400">${car.rating} (${car.reviews} reviews)</span></div>
+    </div>
+
+    <div class="flex gap-3 mt-6">
+      <button onclick="bookCar('${car.name}');closeModal();" class="btn-gold flex-1 py-3.5 rounded-xl font-display text-sm tracking-wide" ${!car.avail?'disabled style="opacity:0.5;"':''}>
+        ${car.avail ? '🔑 Book This Car' : 'Currently Unavailable'}
+      </button>
+      <button onclick="closeModal()" class="btn-outline px-6 py-3.5 rounded-xl font-display text-sm">Close</button>
+    </div>
+  `;
+  modal.style.cssText = 'display:flex!important;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:1rem;background:rgba(4,6,13,0.9);backdrop-filter:blur(8px);';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('car-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Close on backdrop click
+document.getElementById('car-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// =========== BOOK A CAR ===========
+function bookCar(name) {
+  showToast(`🎉 ${name} booked! Check your email for confirmation.`);
+}
+
+// =========== SEARCH ===========
+function searchCars() {
+  const pickup = document.querySelector('#booking select').value;
+  const pd = document.getElementById('pickup-date').value;
+  const rd = document.getElementById('return-date').value;
+  if (!pd || !rd) { showToast('⚠️ Please select pickup and return dates.'); return; }
+  if (new Date(rd) <= new Date(pd)) { showToast('⚠️ Return date must be after pickup date.'); return; }
+  showToast(`✅ Searching cars in ${pickup}…`);
+  setTimeout(() => {
+    document.getElementById('fleet').scrollIntoView({ behavior: 'smooth' });
+    showToast('🚗 Showing all available vehicles!');
+  }, 1000);
+}
+
+// =========== PRICE CALC ===========
+function calcPrice() {
+  const base = parseInt(document.getElementById('calc-car').value);
+  const days = parseInt(document.getElementById('calc-days').value);
+  document.getElementById('days-val').textContent = days + (days === 1 ? ' day' : ' days');
+  const gps = document.getElementById('addon-gps').checked ? 500 : 0;
+  const driver = document.getElementById('addon-driver').checked ? 2500 : 0;
+  const ins = document.getElementById('addon-insurance').checked ? 800 : 0;
+  const baseInr = base * 73;
+  const addonsInr = (gps + driver + ins) * 73;
+  const total = (baseInr + addonsInr) * days;
+  document.getElementById('calc-total').textContent = '₹' + Math.round(total).toLocaleString('en-IN');
+  let breakdown = `₹${baseInr.toLocaleString('en-IN')}/day × ${days} day${days>1?'s':''}`;
+  if (gps || driver || ins) breakdown += ` + add-ons`;
+  document.getElementById('calc-breakdown').textContent = breakdown;
+}
+
+// =========== TOAST ===========
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  t.style.display = 'flex';
+  t.style.opacity = '1';
+  t.style.transform = 'translateY(0)';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateY(20px)';
+    setTimeout(() => { t.style.display = 'none'; }, 300);
+  }, 3000);
+}
+
+// =========== MOBILE MENU ===========
+function toggleMenu() {
+  const m = document.getElementById('mobile-menu');
+  m.classList.toggle('open');
+}
+
+// =========== COUNTER ANIMATION ===========
+function animateCounters() {
+  document.querySelectorAll('.counter').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const step = Math.ceil(target / 40);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current;
+      if (current >= target) clearInterval(timer);
+    }, 30);
+  });
+}
+
+// =========== SCROLL REVEAL ===========
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+// =========== INIT ===========
+document.addEventListener('DOMContentLoaded', () => {
+  renderCars();
+  renderTestimonials();
+  calcPrice();
+
+  // Set default dates
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const nextWeek = new Date(today);
+  nextWeek.setDate(nextWeek.getDate() + 7);
+  document.getElementById('pickup-date').value = tomorrow.toISOString().split('T')[0];
+  document.getElementById('return-date').value = nextWeek.toISOString().split('T')[0];
+
+  // Reveal elements
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Counter when hero visible
+  animateCounters();
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(8,11,20,0.95)';
+    } else {
+      nav.style.background = '';
+    }
+  });
+
+  // Hero car subtle float
+  const heroCar = document.getElementById('hero-car');
+  if (heroCar) {
+    let t = 0;
+    setInterval(() => {
+      t += 0.02;
+      heroCar.style.transform = `translateY(${Math.sin(t) * 6}px)`;
+    }, 50);
+  }
+});
+</script>
+</body>
+</html>
